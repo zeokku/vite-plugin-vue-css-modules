@@ -120,8 +120,9 @@ function plugin({
 
       // @note update template only when its corresponding virtual module is being loaded
       // @note this way we avoid double parsing and transform of template on full SFC load (initial vite startup and when script is changed)
-      // @note but during build virtual template module is not generated, so handle that also
-      if (isTemplateModule || (isBuild && template)) {
+      // @note but during build virtual template module is not generated for script setup SFCs, so handle that also
+      // @note for non script setup SFCs template is emitted as separate module during build
+      if (isTemplateModule || (isBuild && template && scriptSetup)) {
         // @note undefined means html as well
         template!.lang ??= "html";
 
